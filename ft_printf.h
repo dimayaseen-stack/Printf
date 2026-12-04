@@ -6,10 +6,9 @@
 /*   By: dlababne <deema.lababneh@learner.42.tech>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 13:02:50 by dlababne          #+#    #+#             */
-/*   Updated: 2026/12/04 21:40:53 by dlababne         ###   ########.fr       */
+/*   Updated: 2026/12/04 21:45:45 by dlababne         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #ifndef FT_PRINTF_H
 # define FT_PRINTF_H
 

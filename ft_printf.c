@@ -6,36 +6,35 @@
 /*   By: dlababne <deema.lababneh@learner.42.tech>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 13:06:01 by dlababne          #+#    #+#             */
-/*   Updated: 2026/12/04 21:40:32 by dlababne         ###   ########.fr       */
+/*   Updated: 2026/12/04 21:45:34 by dlababne         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "ft_printf.h"
 
-int print_char(int c)
+int	print_char(int c)
 {
-    char    ch;
+	char	ch;
 
-    ch = (char)c;
-    if (write(1, &ch, 1) == -1)
-        return (-1);
-    return (1);
+	ch = (char)c;
+	if (write(1, &ch, 1) == -1)
+		return (-1);
+	return (1);
 }
 
-int print_string(char *str)
+int	print_string(char *str)
 {
-    int i;
+	int	i;
 
-    i = 0;
-    if (!str)
-        str = "(null)";
-    while (str[i])
-    {
-        if (print_char(str[i]) == -1)
-            return (-1);
-        i++;
-    }
-    return (i);
+	i = 0;
+	if (!str)
+		str = "(null)";
+	while (str[i])
+	{
+		if (print_char(str[i]) == -1)
+			return (-1);
+		i++;
+	}
+	return (i);
 }
 
 int	check_conversion(char c, va_list *f)
@@ -54,8 +53,8 @@ int	check_conversion(char c, va_list *f)
 		return (print_hexa(va_arg(*f, unsigned int), c));
 	else if (c == '%')
 	{
-		if(write(1, &c, 1) == -1)
-			return(-1);
+		if (write(1, &c, 1) == -1)
+			return (-1);
 		return (1);
 	}
 	return (0);
@@ -74,7 +73,7 @@ int	handle_format(const char *format, va_list *f, int *count)
 		return (2);
 	}
 	if (write(1, format, 1) == -1)
-	    return (-1);
+		return (-1);
 	(*count)++;
 	return (1);
 }
